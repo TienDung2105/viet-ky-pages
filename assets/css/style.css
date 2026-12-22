@@ -418,23 +418,18 @@ html[lang="en"] .lead :is(h1,p)>.vi-copy{display:block;visibility:hidden}
  #banner .autumn-caption{padding:3% 6% 1.2%;font-size:clamp(11px,2.9vw,17px)}
 }
 
-
-/* Use the real font outlines and let the foreground hide only selected letter edges. */
-.poster .display-type{position:absolute;z-index:1;left:5%;width:90%;top:-1%;font-family:Public,Arial,sans-serif;font-weight:250;font-size:16vw;line-height:1.35;letter-spacing:-.055em;color:white;white-space:nowrap;text-align:center;text-shadow:0 1px 8px #1c110c20}
-.poster-dao .display-type{font-size:12vw;left:21%;width:70%;top:-2.5%}
-.poster-phung .display-type{top:7%;font-size:17vw}
-.poster-chua .display-type{top:-2%;font-size:17vw}
-.poster .subject-layer:after{background:linear-gradient(transparent 38%,#16050044 60%,#080200ed)}
-#banner .poster-dao .poster{background:linear-gradient(#fcf6eb88,transparent 16%,#16050044 60%,#080200ed)}
+/* Shared title geometry, with foreground overlap confined to the bottom of the lettering. */
+.poster .display-type{position:absolute;z-index:1;width:76%;height:39%;left:12%;top:1%;filter:drop-shadow(0 1px 3px #14090026)}
+.poster .subject-layer{mask-image:linear-gradient(transparent 0 29%,#000 35%)}
+.poster-dao .subject-layer{mask-image:linear-gradient(transparent 0 30%,#000 36%)}
 @media(max-width:600px){
- .poster-dao .display-type{font-size:12vw;top:-2%}
- .poster-phung .display-type{font-size:17vw;top:6%}
- .poster-chua .display-type{font-size:17vw;top:-2%}
+ .poster .display-type{width:80%;height:39%;left:10%;top:1%}
+ .poster .subject-layer{mask-image:linear-gradient(transparent 0 30%,#000 36%)}
 }
 
-.poster-dao .display-type{top:2%;font-size:11.5vw}
-.poster-phung .display-type{top:13%}
+.poster-dao .subject-layer{mask-image:linear-gradient(transparent 0 22%,#000 27%)}
+.poster-phung .display-type{top:17%}
 @media(max-width:600px){
- .poster-dao .display-type{top:2%;font-size:11.5vw}
- .poster-phung .display-type{top:13%}
+ .poster-dao .subject-layer{mask-image:linear-gradient(transparent 0 22%,#000 27%)}
+ .poster-phung .display-type{top:17%}
 }
