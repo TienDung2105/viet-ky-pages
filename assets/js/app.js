@@ -239,18 +239,15 @@ carousel($('#feature'),slides,(id,i)=>link(id,`<div class="lead">
 // White display lettering follows the geometry of the original Hà Nội artwork.
 const posters={
  dao:{
-  lettering:'M68 60A38 42 0 1 0 68 117 M87 136V78A33 33 0 0 1 153 78V136M80 115H160 M101 35L116 19H124L139 35 M135 15L150 3 M178 136V47H210A24 24 0 0 1 210 95H178 M344 59C316 30 271 53 285 78C294 94 344 87 344 112C344 140 300 143 280 119 M368 136V78A33 33 0 0 1 434 78V136M361 115H441 M380 18Q401 45 422 18 M401 17L414 3 M519 60A38 42 0 1 0 519 117',
-  width:532,script:['người Dao','Dao traditions'],
+  script:['người Dao','Dao traditions'],
   caption:['Ánh đèn trong nghi lễ trưởng thành','Lamplight at a coming-of-age ceremony']
  },
  phung:{
-  lettering:'M18 46V135M68 46V135M3 85H83 M104 128V78A31 31 0 0 1 166 78V128M96 128H180 M112 16L128 36 M244 135V46L300 91V135M233 38L244 46M300 46V91 M416 90A45 45 0 1 1 326 90A45 45 0 1 1 416 90 M354 33L368 17H375L389 33 M439 85V135',
-  width:454,star:true,script:['Phùng Hưng','Phùng Hưng'],
+  script:['Phùng Hưng','Phùng Hưng'],
   caption:['Ánh sáng kể chuyện ngôi nhà số 105','The story of No. 105 told in light']
  },
  chua:{
-  lettering:'M23 128V51H46C97 51 97 128 46 128H23 M8 89H48 M107 128V78A31 31 0 0 1 169 78V128M99 128H183 M114 16L130 36 M241 46V128H290 M312 135V78A31 31 0 0 1 374 78V135M305 113H381 M390 51H458 M424 51V135',
-  width:466,script:['chùa Linh Phước','Linh Phước Pagoda'],
+  script:['chùa Linh Phước','Linh Phước Pagoda'],
   caption:['Sắc men trên từng mảnh khảm sành','Glazed ceramics, piece by piece']
  }
 }
@@ -259,13 +256,9 @@ function bannerSlide(id){
  const photo=image(id,story(id)[0])
  if(!poster)return link(id,photo+'<span class="autumn-caption">'+bilingual('Khi phố phường khoác lên mình sắc vàng lãng mạn','When Hanoi’s streets turn autumn gold')+'</span>')
  return link(id,`${photo}<div class="poster" aria-hidden="true">
-  <svg class="display-type" viewBox="0 0 ${poster.width} 156">
-   <path d="${poster.lettering}" fill="none" stroke="white" stroke-width="12"/>
-   ${poster.star?'<path fill="white" d="M439 32l4 12h13l-11 8 4 12-10-8-11 8 4-12-10-8h13Z"/><circle cx="371" cy="150" r="6" fill="white"/>':''}
-   ${id==='chua'?'<circle cx="343" cy="150" r="6" fill="white"/>':''}
-  </svg>
+  <span class="display-type">${({dao:'CẤP SẮC',phung:'HÀ NỘI',chua:'ĐÀ LẠT'})[id]}</span>
   <svg class="depth-masks" width="0" height="0" aria-hidden="true"><defs>
-<clipPath id="${id}-subject-dao" clipPathUnits="objectBoundingBox"><path d="M0 .65L.08 .65 .09 .35 .13 .25 .15 .20 .145 .15 .15 .115 .17 .08 .21 .06 .24 .07 .26 .10 .274 .13 .28 .17 .271 .20 .268 .225 .30 .26 .32 .30 .34 .45 .35 .65 .75 .65 .77 .34 .79 .25 .79 .21 .795 .17 .79 .14 .80 .11 .82 .095 .85 .09 .88 .11 .89 .14 .89 .18 .88 .22 .88 .25 .92 .29 .96 .36 1 .6V1H0Z"/></clipPath>
+<clipPath id="${id}-subject-dao" clipPathUnits="objectBoundingBox"><path d="M0 .6L.08 .6 .09 .35 .13 .25 .15 .20 .145 .15Q.14 .08 .20 .06Q.25 .05 .274 .13L.28 .17 .271 .20 .268 .225 .30 .26 .32 .30 .33 .39 .34 .33 .35 .29 .35 .25 .342 .21 .34 .18Q.337 .14 .369 .13Q.40 .12 .423 .145L.433 .18 .432 .215 .42 .24 .42 .27 .45 .30 .48 .32 .49 .28 .50 .25 .50 .21 .49 .18Q.49 .14 .52 .125Q.55 .12 .57 .15L.58 .18 .577 .215 .565 .245 .56 .27 .60 .30 .62 .34 .63 .29 .64 .255 .635 .22 .633 .19Q.635 .15 .662 .145Q.697 .14 .718 .18L.72 .21 .72 .25 .71 .28 .74 .32 .77 .34 .79 .25 .79 .21 .795 .17 .79 .14 .80 .11 .82 .095 .85 .09 .88 .11 .89 .14 .89 .18 .88 .22 .88 .25 .92 .29 .96 .36 1 .6V1H0Z"/></clipPath>
 <clipPath id="${id}-subject-phung" clipPathUnits="objectBoundingBox"><path d="M0 .76L.14 .76 .16 .62 .19 .59 .19 .55 .185 .51 .195 .475 .21 .459 .23 .459 .247 .48 .255 .52 .25 .565 .28 .60 .31 .65 .33 .60 .35 .58 .35 .55 .345 .51 .355 .485 .38 .477 .399 .49 .413 .52 .41 .56 .405 .59 .44 .63 .46 .65 .46 .61 .478 .585 .48 .56 .477 .53 .487 .50 .51 .49 .528 .51 .534 .55 .53 .59 .55 .63 .58 .66 .59 .61 .603 .58 .604 .54 .603 .51 .615 .475 .637 .465 .658 .48 .67 .51 .67 .55 .66 .59 .70 .64 .72 .65 .726 .60 .735 .57 .735 .53 .73 .50 .74 .48 .76 .475 .779 .49 .79 .52 .79 .56 .78 .59 .82 .64 .88 .72 1 .76V1H0Z"/></clipPath>
 <clipPath id="${id}-subject-chua" clipPathUnits="objectBoundingBox"><path d="M0 .78L.17 .74 .20 .67 .25 .63 .26 .58 .30 .58 .30 .53 .34 .50 .337 .45 .36 .42 .365 .35 .38 .31 .38 .28 .39 .24 .395 .21 .398 .18 .404 .16 .405 .14 .416 .11 .422 .13 .423 .14 .43 .17 .432 .20 .435 .225 .45 .25 .444 .28 .452 .30 .46 .34 .47 .37 .478 .39 .47 .42 .49 .44 .51 .47 .51 .51 .55 .54 .56 .58 .59 .59 .60 .64 .67 .68 .72 .71 1 .80V1H0Z"/></clipPath>
 </defs></svg>
