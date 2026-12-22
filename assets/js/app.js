@@ -257,7 +257,7 @@ const posters={
 function bannerSlide(id){
  const poster=posters[id]
  const photo=image(id,story(id)[0])
- if(!poster)return link(id,photo)
+ if(!poster)return link(id,photo+'<span class="autumn-caption">'+bilingual('Khi phố phường khoác lên mình sắc vàng lãng mạn','When Hanoi’s streets turn autumn gold')+'</span>')
  return link(id,`${photo}<div class="poster" aria-hidden="true">
   <svg class="display-type" viewBox="0 0 ${poster.width} 156">
    <path d="${poster.lettering}" fill="none" stroke="white" stroke-width="12"/>
