@@ -236,7 +236,39 @@ carousel($('#feature'),slides,(id,i)=>link(id,`<div class="lead">
  <h1>${i?field(id):bilingual(image('headline',stories[id][0][0],true),stories[id][1][0])}</h1>
  <p>${field(id,1)}</p>${button(bilingual(...labels.more))}</div>
  <div class="art">${image(i?id:'hero','',i===0)}</div>`,i?'alternate':''),$('#dots'))
-carousel($('#banner'),photos,(id,i)=>link(id,image(id,story(id)[0])+(i?`<strong>${field(id)}</strong>`:'')))
+// White display lettering follows the geometry of the original Hà Nội artwork.
+const posters={
+ dao:{
+  lettering:'M68 60A38 42 0 1 0 68 117 M87 136V78A33 33 0 0 1 153 78V136M80 115H160 M101 35L116 19H124L139 35 M135 15L150 3 M178 136V47H210A24 24 0 0 1 210 95H178 M344 59C316 30 271 53 285 78C294 94 344 87 344 112C344 140 300 143 280 119 M368 136V78A33 33 0 0 1 434 78V136M361 115H441 M380 18Q401 45 422 18 M401 17L414 3 M519 60A38 42 0 1 0 519 117',
+  width:532,script:['người Dao','Dao traditions'],
+  caption:['Ánh đèn trong nghi lễ trưởng thành','Lamplight at a coming-of-age ceremony']
+ },
+ phung:{
+  lettering:'M18 46V135M68 46V135M3 85H83 M104 128V78A31 31 0 0 1 166 78V128M96 128H180 M112 16L128 36 M244 135V46L300 91V135M233 38L244 46M300 46V91 M416 90A45 45 0 1 1 326 90A45 45 0 1 1 416 90 M354 33L368 17H375L389 33 M439 85V135',
+  width:454,star:true,script:['Phùng Hưng','Phùng Hưng'],
+  caption:['Ánh sáng kể chuyện ngôi nhà số 105','The story of No. 105 told in light']
+ },
+ chua:{
+  lettering:'M23 128V51H46C97 51 97 128 46 128H23 M8 89H48 M107 128V78A31 31 0 0 1 169 78V128M99 128H183 M114 16L130 36 M241 46V128H290 M312 135V78A31 31 0 0 1 374 78V135M305 113H381 M390 51H458 M424 51V135',
+  width:466,script:['chùa Linh Phước','Linh Phước Pagoda'],
+  caption:['Sắc men trên từng mảnh khảm sành','Glazed ceramics, piece by piece']
+ }
+}
+function bannerSlide(id){
+ const poster=posters[id]
+ const photo=image(id,story(id)[0])
+ if(!poster)return link(id,photo)
+ return link(id,`${photo}<div class="poster" aria-hidden="true">
+  <svg class="display-type" viewBox="0 0 ${poster.width} 156">
+   <path d="${poster.lettering}" fill="none" stroke="white" stroke-width="12"/>
+   ${poster.star?'<path fill="white" d="M439 32l4 12h13l-11 8 4 12-10-8-11 8 4-12-10-8h13Z"/><circle cx="371" cy="150" r="6" fill="white"/>':''}
+   ${id==='chua'?'<circle cx="343" cy="150" r="6" fill="white"/>':''}
+  </svg>
+  <em>${bilingual(...poster.script)}</em>
+  <b>${bilingual(...poster.caption)}</b>
+ </div>`,'poster-'+id)
+}
+carousel($('#banner'),photos,bannerSlide)
 buildingHome=false
 document.querySelectorAll('img[data-src]').forEach(img=>{
  if(!img.closest('[inert]'))nearby.observe(img)
