@@ -358,3 +358,25 @@ html[lang="en"] .lead :is(h1,p)>.vi-copy{display:block;visibility:hidden}
  .alternate h1{font-size:clamp(19px,5vw,24px)}
 
 }
+
+
+#banner .poster{isolation:isolate}
+.poster .display-type{z-index:1;filter:drop-shadow(0 .12vw .35vw #30211633)}
+.poster .subject-layer{position:absolute;inset:0;z-index:2;background-position:center top;background-size:cover}
+
+
+
+.poster .subject-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,#250b0020 44%,#16050044 60%,#080200ed)}
+.poster .depth-masks{position:absolute;pointer-events:none}
+.poster em{z-index:3}
+.poster b{z-index:4}
+.poster-dao .display-type{width:72%;left:14%;top:0}
+.poster-phung .display-type{width:70%;left:15%;top:13%}
+.poster-chua .display-type{width:78%;left:11%;top:4%}
+.poster-dao em{bottom:9%}
+.poster-phung em{bottom:9%}
+#banner .poster-dao .poster{background:linear-gradient(#fcf6ebdd,transparent 44%,#16050044 60%,#080200ed)}
+
+.poster .subject-layer:after{background:linear-gradient(transparent 30%,#16050044 60%,#080200ed)}
+#banner .poster-dao .poster{background:linear-gradient(#fcf6eb9c,transparent 18%,#16050044 60%,#080200ed)}
+.poster-dao .display-type{width:61%;left:19.5%;top:1%}

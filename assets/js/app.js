@@ -264,6 +264,12 @@ function bannerSlide(id){
    ${poster.star?'<path fill="white" d="M439 32l4 12h13l-11 8 4 12-10-8-11 8 4-12-10-8h13Z"/><circle cx="371" cy="150" r="6" fill="white"/>':''}
    ${id==='chua'?'<circle cx="343" cy="150" r="6" fill="white"/>':''}
   </svg>
+  <svg class="depth-masks" width="0" height="0" aria-hidden="true"><defs>
+<clipPath id="${id}-subject-dao" clipPathUnits="objectBoundingBox"><path d="M0 .65L.08 .65 .09 .35 .13 .25 .15 .20 .145 .15 .15 .115 .17 .08 .21 .06 .24 .07 .26 .10 .274 .13 .28 .17 .271 .20 .268 .225 .30 .26 .32 .30 .34 .45 .35 .65 .75 .65 .77 .34 .79 .25 .79 .21 .795 .17 .79 .14 .80 .11 .82 .095 .85 .09 .88 .11 .89 .14 .89 .18 .88 .22 .88 .25 .92 .29 .96 .36 1 .6V1H0Z"/></clipPath>
+<clipPath id="${id}-subject-phung" clipPathUnits="objectBoundingBox"><path d="M0 .76L.14 .76 .16 .62 .19 .59 .19 .55 .185 .51 .195 .475 .21 .459 .23 .459 .247 .48 .255 .52 .25 .565 .28 .60 .31 .65 .33 .60 .35 .58 .35 .55 .345 .51 .355 .485 .38 .477 .399 .49 .413 .52 .41 .56 .405 .59 .44 .63 .46 .65 .46 .61 .478 .585 .48 .56 .477 .53 .487 .50 .51 .49 .528 .51 .534 .55 .53 .59 .55 .63 .58 .66 .59 .61 .603 .58 .604 .54 .603 .51 .615 .475 .637 .465 .658 .48 .67 .51 .67 .55 .66 .59 .70 .64 .72 .65 .726 .60 .735 .57 .735 .53 .73 .50 .74 .48 .76 .475 .779 .49 .79 .52 .79 .56 .78 .59 .82 .64 .88 .72 1 .76V1H0Z"/></clipPath>
+<clipPath id="${id}-subject-chua" clipPathUnits="objectBoundingBox"><path d="M0 .78L.17 .74 .20 .67 .25 .63 .26 .58 .30 .58 .30 .53 .34 .50 .337 .45 .36 .42 .365 .35 .38 .31 .38 .28 .39 .24 .395 .21 .398 .18 .404 .16 .405 .14 .416 .11 .422 .13 .423 .14 .43 .17 .432 .20 .435 .225 .45 .25 .444 .28 .452 .30 .46 .34 .47 .37 .478 .39 .47 .42 .49 .44 .51 .47 .51 .51 .55 .54 .56 .58 .59 .59 .60 .64 .67 .68 .72 .71 1 .80V1H0Z"/></clipPath>
+</defs></svg>
+<span class="subject-layer subject-${id}" style="background-image:url(assets/images/articles/${id}.webp);clip-path:url(#${id}-subject-${id})"></span>
   <em>${bilingual(...poster.script)}</em>
   <b>${bilingual(...poster.caption)}</b>
  </div>`,'poster-'+id)
