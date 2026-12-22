@@ -380,3 +380,21 @@ html[lang="en"] .lead :is(h1,p)>.vi-copy{display:block;visibility:hidden}
 .poster .subject-layer:after{background:linear-gradient(transparent 30%,#16050044 60%,#080200ed)}
 #banner .poster-dao .poster{background:linear-gradient(#fcf6eb9c,transparent 18%,#16050044 60%,#080200ed)}
 .poster-dao .display-type{width:61%;left:19.5%;top:1%}
+
+
+/* Leave the letter shapes clear while the subject overlaps only their lower edge. */
+.poster-dao .display-type{width:53%;left:27%;top:0}
+.poster-phung .display-type{width:60%;left:20%;top:3%}
+.poster-chua .display-type{width:62%;left:20%;top:0}
+@media(max-width:600px){
+ .poster-dao .display-type{width:58%;left:25%;top:-1%}
+ .poster-phung .display-type{width:65%;left:17.5%;top:0}
+ .poster-chua .display-type{width:66%;left:19%;top:-1%}
+}
+
+.poster-dao .display-type{width:45%;left:32%;top:1%}
+.subject-chua{mask-image:linear-gradient(transparent 0 25%,#000 32%)}
+@media(max-width:600px){
+ .poster-dao .display-type{width:46%;left:31.5%;top:1%}
+ .subject-chua{mask-image:linear-gradient(transparent 0 29%,#000 36%)}
+}
