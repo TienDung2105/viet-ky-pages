@@ -154,3 +154,30 @@ header{background:var(--paper-color);border-bottom:1px solid var(--ink)}
  .reading-wrap{width:90%;margin-top:-25px}.article-cover{height:300px}.article-cover>img{object-position:center}.article-toolbar{align-items:flex-start;font-size:12px;gap:12px}.share-tools{gap:6px}.share-tools>span{display:none}.share-tools button,.share-tools>a{width:36px;height:36px}.article-title{font-size:26px;margin:0 0 20px;padding:20px 16px;line-height:1.25}.article-page p{font-size:17px;line-height:1.55}.audio-strip{margin-bottom:26px;padding:10px;gap:10px}.audio-strip div>span{font-size:11px}.article-body h2{font-size:18px;line-height:1.4;margin-top:28px}.article-body figure{margin-block:24px}.article-body figcaption{font-size:12px;line-height:1.4}.more-reading .editorial-card{grid-template-columns:30% minmax(0,1fr);gap:12px}.more-reading h3{font-size:16px}.more-reading em{font-size:12px}.more-reading h2,.reader-notes h2,.related-articles>h2{font-size:18px}.related-articles .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.related-articles .editorial-card h3{font-size:14px}.related-articles .editorial-card em{font-size:12px}.related-articles{margin-bottom:40px}
 }
 @media(prefers-reduced-motion:reduce){.editorial-photo>img{transition:none}}
+
+/* Home Giao thời follows the supplied two-story panel. */
+.giao-home{container-type:inline-size;padding:0 3.6% 2.4%;background:transparent}
+.giao-home h2{min-height:0;height:66px;margin:0 0 16px -3%;gap:12px;align-items:center}
+.giao-home h2 img{height:62px;width:auto;max-width:100%;object-fit:contain}
+.giao-home .all{align-self:center;padding-bottom:7px;font-size:16px;border-bottom:2px solid #455335}
+.giao-home .row{display:flex;align-items:stretch;gap:2.2%}
+.giao-home .row+.row{margin-top:26px}
+.giao-home .row .photo{width:34%;aspect-ratio:1.5;align-self:start;position:relative;border:3px solid var(--ink)}
+.giao-home .row .photo img{position:static;height:100%;width:100%;object-fit:cover}
+.giao-home .copy{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
+.giao-home .copy h3{font-size:clamp(15px,2.05cqw,18px);line-height:1.2;text-transform:uppercase}
+.giao-home .copy p{display:block;font-size:clamp(14px,1.92cqw,16px);line-height:1.12;text-align:justify;font-style:italic}
+.giao-home .copy em{font-size:clamp(14px,1.92cqw,16px);line-height:1.2}
+@media(max-width:1100px) and (min-width:961px){.giao-home .row .photo{align-self:stretch;aspect-ratio:auto}.giao-home .row .photo img{position:absolute}}
+@media(max-width:600px){
+ .giao-home{padding:0 14px 20px}
+ .giao-home h2{height:58px;margin-bottom:12px;gap:8px}
+ .giao-home h2 img{height:49px}
+ .giao-home .all{font-size:14px}
+ .giao-home .row,.giao-home .row:first-of-type{display:flex;flex-direction:column;gap:14px}
+ .giao-home .row .photo,.giao-home .row:first-of-type .photo{width:100%;aspect-ratio:1.5}
+ .giao-home .copy h3,.giao-home .row:first-of-type h3{font-size:17px;line-height:1.3}
+ .giao-home .copy p{font-size:15px;line-height:1.4;text-align:left}
+ .giao-home .copy em{font-size:14px}
+ .giao-home .row+.row{margin-top:26px}
+}

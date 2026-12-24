@@ -72,6 +72,13 @@ function row(id,translate=false){
  return link(id,`<div class="photo">${image(id)}</div><div class="copy"><h3>${title}</h3><p>${intro}</p>${author}</div>`,'row')
 }
 const section = key => `<section class="box">${heading(key)}${list(key).slice(0,2).map(id=>row(id,true)).join('')}</section>`
+function giaoHome(){
+ const summaries=[
+  ['Người Dao còn bảo tồn nhiều phong tục tập quán truyền thống, đặc biệt là các nghi lễ chu kỳ đời người. Lễ cấp sắc là nghi lễ quan trọng, công nhận sự trưởng thành đối với người đàn ông ở tất cả các ngành Dao. Sau khi trải qua nghi lễ này, người đàn ông Dao được công nhận là con cháu Bàn Vương, được trao quyền làm thầy, được cấp âm binh và được thờ cúng tổ tiên.','Dao communities preserve traditional customs, particularly life-cycle ceremonies. The cấp sắc ceremony marks adulthood and a man’s responsibilities within the community.'],
+  ['TPO - Màn trình chiếu nghệ thuật 3D Mapping trên mặt tiền di tích 105 Phùng Hưng kết hợp hình ảnh, ánh sáng và âm thanh, đưa câu chuyện lịch sử đến gần hơn với công chúng bằng công nghệ hiện đại, diễn ra tối 17/12, nhân dịp kỷ niệm 80 năm Ngày Toàn quốc kháng chiến (19/12/1946 - 19/12/2026).','A 3D mapping projection combines images, light and sound on the historic façade at 105 Phùng Hưng, marking the 80th anniversary of National Resistance Day.']
+ ]
+ return `<section class="box giao-home"><h2><a href="#section/giao">${bilingual(image('giao','Giao thời'),'Transitions')}</a><a class="all" href="#section/giao">${bilingual(...labels.all)}</a></h2>${['dao','chua'].map((id,i)=>link(id,`<div class="photo">${id==='chua'?referenceImage('chua-giao'):image(id)}</div><div class="copy"><h3>${field(id)}</h3><p>${bilingual(...summaries[i])}</p>${author}</div>`,'row')).join('')}</section>`
+}
 const tags = [
  ['Thu Hà Nội','Hanoi in autumn','read/autumn'],
  ['Làng lụa Vạn Phúc','Vạn Phúc silk village','topic/1'],
@@ -109,7 +116,7 @@ $('#site').innerHTML=`
  <aside class="latest"><h2>${bilingual('Chuyện mới nhất','Latest stories')}</h2>${['cassette','vi','tet','gom','gong'].map((id,i)=>link(id,`<img class="rank-star" src="assets/images/decor/rank-${i+1}.png" alt="${i+1}"><div class="photo">${image(id)}</div>${field(id)}`)).join('')}</aside></div></div>
  <section class="wide"><button aria-label="${t('Ảnh trước','Previous')}" data-step="-1">‹</button><div id="banner"></div><button aria-label="${t('Ảnh sau','Next')}" data-step="1">›</button></section>
  <div class="wrap">
- <div class="grid">${section('giao')}<aside class="rank"><div><button>${bilingual('Đọc nhiều','Most read')}</button><button>${bilingual('Bình luận nhiều','Most discussed')}</button></div><ol></ol></aside></div>
+ <div class="grid">${giaoHome()}<aside class="rank"><div><button>${bilingual('Đọc nhiều','Most read')}</button><button>${bilingual('Bình luận nhiều','Most discussed')}</button></div><ol></ol></aside></div>
  <div class="grid home-tan"><section class="voices">${heading('tan')}<div>${['dao','phung','mua'].map(id=>link(id,`<div class="photo">${image(id)}</div><h3>${field(id)}</h3>${author}`)).join('')}</div></section><aside class="tags"><h2>TAGS HOT TREND</h2>${tags.map(tag=>`<a href="#${tag[2]}">${bilingual(...tag)}</a>`).join('')}</aside></div>
  </div>
  <section class="media"><div><h2>${bilingual(image('media','Multimedia'),'Multimedia')}</h2><a href="#section/media">${button(bilingual(...labels.more))}</a></div>
