@@ -156,6 +156,99 @@ header{background:var(--paper-color);border-bottom:1px solid var(--ink)}
 @media(prefers-reduced-motion:reduce){.editorial-photo>img{transition:none}}
 
 /* Home Giao thời follows the supplied two-story panel. */
+.loa-page{--loa-red:#c43d21;--loa-border:#df4529;--loa-rule:#e58e7c;--loa-topic:#eea99b;--loa-body:#101510;--loa-ink:#004b40}
+.loa-page .category-heading{height:172px}
+.loa-page .category-badge{left:max(4%,calc((100% - 1240px)/2));top:8px;width:510px;height:280px;z-index:3}
+.loa-page .category-badge h1{font-family:Finesse,var(--font-body);font-size:50px;top:56px;left:34%;width:55%;font-weight:400}
+.loa-page .category-badge>img{clip-path:polygon(0 0,100% 0,100% 55%,36% 55%,36% 100%,0 100%)}
+.loa-topic-area{position:relative}
+.loa-page .topic-strip{padding:12px 0;gap:16px;min-height:69px;border-color:var(--loa-rule);scrollbar-width:none}
+.loa-page .topic-strip::-webkit-scrollbar{display:none}
+.loa-page .topic-strip button{background:var(--loa-topic);color:var(--loa-body);padding:10px 16px;min-height:44px;font-size:17px;font-weight:400;font-style:italic;border:1px solid var(--paper-color)}
+.loa-page .topic-strip button[aria-pressed=true]{background:var(--loa-red);color:var(--surface)}
+.loa-topic-control{display:flex;height:24px;align-items:center;margin:4px 6px 0;background:var(--surface);border-radius:30px;color:var(--loa-rule)}
+.loa-topic-control button{min-width:32px;height:24px;display:grid;place-items:center;font-size:19px}
+.loa-topic-control input{appearance:none;flex:1;width:0;height:7px;margin:0 6px;padding:0;background:transparent;border:0;cursor:pointer;accent-color:var(--loa-topic)}
+.loa-topic-control input::-webkit-slider-runnable-track{height:6px;border-radius:20px;background:linear-gradient(to right,var(--loa-topic) 0 64%,transparent 64%)}
+.loa-topic-control input::-webkit-slider-thumb{appearance:none;background:var(--loa-topic);width:32px;height:6px;border:0;border-radius:20px}
+.loa-topic-control input::-moz-range-track{background:var(--loa-topic);height:6px;border-radius:20px}
+.loa-topic-control input::-moz-range-thumb{height:8px;width:28px;border:0;background:var(--loa-red)}
+.loa-page .editorial-wrap{width:min(78%,1180px)}
+.loa-page .category-body{margin-top:36px}
+.loa-page .category-lead,.loa-page .category-lower{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:22px}
+.loa-page .editorial-photo{border:3px solid var(--loa-border);aspect-ratio:1.8}
+.loa-page .category-lead>.lead .editorial-photo{aspect-ratio:1.8}
+.loa-page .category-lead>.lead{padding:0 0 16px}
+.loa-page .category-side .editorial-photo{aspect-ratio:1.95}
+.loa-page .editorial-card h2{color:var(--loa-ink);font-size:23px;line-height:1.1;margin:14px 0 22px}
+.loa-page .editorial-card h3{color:var(--loa-ink);font-weight:700}
+.loa-page .editorial-card p,.loa-page .editorial-card em{color:var(--loa-body)}
+.loa-page .editorial-card p{font-size:18px;line-height:1.18;text-align:justify}
+.loa-page .editorial-card em{font-size:15px;font-weight:400}
+.loa-page .category-side{gap:12px}
+.loa-page .category-side h3{font-size:19px;line-height:1.1;margin:16px 0}
+.loa-page .category-lower{margin-top:30px}
+.loa-page .category-list{border-bottom:1px solid var(--loa-rule)}
+.loa-page .category-list .editorial-card{grid-template-columns:47.5% minmax(0,1fr);gap:6px;border-color:var(--loa-rule);padding:16px 0;margin:0}
+.loa-page .category-list .editorial-photo{aspect-ratio:1.75}
+.loa-page .category-list .editorial-copy{gap:14px;padding:2px 0}
+.loa-page .category-list h3{font-size:16px;line-height:1.05;margin:0}
+.loa-page .category-list p{font-size:15px;line-height:1.1;-webkit-line-clamp:4;margin:0;text-align:justify}
+.loa-page .category-list em{font-size:14px}
+.loa-page .popular-panel{border-color:var(--loa-rule);padding:12px 18px 20px;gap:24px}
+.loa-page .popular-panel h2{background:var(--loa-red);font-size:19px;line-height:1.2;padding:9px;margin:0;box-shadow:var(--shadow)}
+.loa-page .popular-panel>a>div{border-color:var(--loa-red);aspect-ratio:2.4}
+.loa-page .popular-panel h3{font-size:15px;line-height:1.1;margin-top:7px}
+.loa-page .popular-panel .rank-star{width:18%;top:-12px;left:-18px}
+.loa-page .scholar-feature{margin:38px 0 24px}
+@media(min-width:1600px){.loa-page .category-badge{left:calc((100% - 1360px)/2)}}
+@media(max-width:1100px){
+ .loa-page .editorial-wrap{width:86%}
+ .loa-page .category-heading{height:155px}
+ .loa-page .category-badge{width:460px;height:260px}
+ .loa-page .category-badge h1{font-size:41px;top:48px}
+ .loa-page .editorial-card h2{font-size:22px}
+ .loa-page .category-side h3{font-size:17px}
+ .loa-page .editorial-card p{font-size:17px}
+ .loa-page .category-list h3{font-size:14px}
+ .loa-page .category-list p{font-size:14px}
+ .loa-page .popular-panel h3{font-size:13px}
+}
+@media(max-width:800px){
+ .loa-page .editorial-wrap{width:92%}
+ .loa-page .category-lead,.loa-page .category-lower{gap:16px}
+ .loa-page .category-list .editorial-card{grid-template-columns:47.5% minmax(0,1fr);gap:8px}
+ .loa-page .category-list h3{font-size:13px;line-height:1.2}
+ .loa-page .category-list p{font-size:13px;line-height:1.15;-webkit-line-clamp:4}
+ .loa-page .category-list em{font-size:12px}
+ .loa-page .popular-panel{gap:20px;padding:12px}
+ .loa-page .popular-panel h2{font-size:16px}
+ .loa-page .popular-panel h3{font-size:12px}
+}
+@media(max-width:600px){
+ .loa-page .category-heading{height:128px}
+ .loa-page .category-badge{width:340px;height:205px;left:2%;top:6px;z-index:1}
+ .loa-page .category-badge h1{font-size:30px;top:34px}
+ .loa-page .topic-strip{padding:10px 0;position:relative;z-index:2;min-height:64px}
+ .loa-page .topic-strip button{font-size:15px}
+ .loa-page .category-body{margin-top:24px}
+ .loa-page .category-lead{display:block}
+ .loa-page .editorial-card h2{font-size:22px;line-height:1.2;margin-bottom:18px}
+ .loa-page .editorial-card p{font-size:16px;line-height:1.4;text-align:left;margin-bottom:20px}
+ .loa-page .category-side{gap:14px}
+ .loa-page .category-side h3{font-size:15px;line-height:1.2;margin:10px 0 14px}
+ .loa-page .editorial-card em{font-size:13px}
+ .loa-page .category-lower{grid-template-columns:100%;margin-top:24px}
+ .loa-page .category-list .editorial-card{grid-template-columns:42% minmax(0,1fr);gap:12px;padding:16px 0}
+ .loa-page .category-list .editorial-photo{aspect-ratio:1.15}
+ .loa-page .category-list h3{font-size:14px}
+ .loa-page .category-list p{font-size:14px;line-height:1.3;text-align:left;-webkit-line-clamp:4}
+ .loa-page .popular-panel{padding:16px;gap:24px 16px}
+ .loa-page .popular-panel>a>div{aspect-ratio:1.6}
+ .loa-page .popular-panel h3{font-size:13px}
+ .loa-page .popular-panel .rank-star{width:34px;left:-12px}
+ .loa-page .scholar-feature{margin-top:24px}
+}
 .giao-home{container-type:inline-size;padding:0 3.6% 2.4%;background:transparent}
 .giao-home h2{min-height:0;height:66px;margin:0 0 16px -3%;gap:12px;align-items:center}
 .giao-home h2 img{height:62px;width:auto;max-width:100%;object-fit:contain}

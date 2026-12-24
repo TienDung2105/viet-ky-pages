@@ -27,6 +27,7 @@ function pageTopics(key){
 }
 function popularPanel(){return `<aside class="popular-panel"><h2>${t('Bài đọc nhiều','Most read')}</h2>${['cassette','vi','tet','gom'].map((id,i)=>`<a href="#read/${id}"><img class="rank-star" src="assets/images/decor/rank-${i+1}.png" alt="${i+1}"><div>${pagePhoto(id)}</div><h3>${story(id)[0]}</h3></a>`).join('')}</aside>`}
 function categoryPage(key){
+ if(key==='loa')return loaPage()
  const title=nameOf(key)
  const badges={loa:'loa',goc:'goc',giao:'giao',tan:'tan'}
  const storyIds=[...new Set(['festival',...list(key)])]
@@ -37,6 +38,18 @@ function categoryPage(key){
  <p id="topic-status" class="topic-status" role="status"></p></div>
  <section class="scholar-feature"><a href="#read/scholar">${referenceImage('scholar-banner','Người trẻ xếp hàng nhận học bạ, nhập vai Giám sinh Quốc Tử Giám')}</a></section>
  <div class="editorial-wrap card-grid category-bottom">${['festival','music',...list(key).slice(0,1)].map(id=>editorialCard(id)).join('')}</div>${issuePanel()}`
+}
+function loaPage(){
+ const topics=t(['Festival Thu Hà Nội 2026','Festival Thu Hà Nội 2026','Hà Nội hôm nay','Sự kiện miễn phí ở Hà Nội','Lễ hội Văn hóa Thế giới 2026','Lễ hội Văn hóa Thế giới 2026'],['Hanoi Autumn Festival 2026','Hanoi Autumn Festival 2026','Hanoi today','Free events in Hanoi','World Culture Festival 2026','World Culture Festival 2026'])
+ const shortIntro=t('Hà Nội những ngày cuối tháng 9 mang một diện mạo dịu dàng hơn khi tiết trời chuyển mát, hàng cây thay lá và những thức quà đặc trưng lần lượt xuất hiện trên phố.','Hanoi takes on a gentler appearance in late September as the air cools, leaves change and seasonal food returns to the streets.')
+ const repeated=()=>editorialCard('festival')
+ const listCard=()=>`<a href="#read/festival" class="editorial-card list"><div class="editorial-photo">${referenceImage('festival')}</div><div class="editorial-copy"><h3>${pageStory('festival')[0]}</h3><p>${shortIntro}</p><em>Thu Phương</em></div></a>`
+ return `<div class="loa-page"><div class="category-heading"><div class="category-badge badge-loa">${referenceImage('badge-loa','',true)}<h1>${t('Loa phường','Bulletin')}</h1></div></div>
+ <div class="loa-topic-area"><div class="topic-strip" aria-label="${t('Chủ đề Loa phường','Bulletin topics')}">${topics.map((topic,i)=>`<button data-loa-topic="${i}" aria-pressed="false">${topic}</button>`).join('')}</div><div class="loa-topic-control"><button data-topic-scroll="-1" aria-label="${t('Cuộn trái','Scroll left')}">◂</button><input type="range" min="0" max="100" value="0" aria-label="${t('Cuộn chủ đề','Scroll topics')}"><button data-topic-scroll="1" aria-label="${t('Cuộn phải','Scroll right')}">▸</button></div></div>
+ <div class="editorial-wrap category-body"><div class="category-lead"><a href="#read/festival" class="editorial-card lead"><div class="editorial-photo">${image('autumn',referenceContent.festivalTitle,true)}</div><h2>${referenceContent.festivalTitle}</h2><p>${referenceContent.festivalIntro}</p><em>Thu Phương</em></a><div class="category-side">${repeated()}${repeated()}</div></div>
+ <div class="category-lower"><section class="category-list" aria-label="${t('Danh sách bài','Stories')}">${Array.from({length:4},listCard).join('')}</section><aside class="popular-panel"><h2>${t('Bài đọc nhiều','Most read')}</h2>${['cassette','vi','tet','vi'].map((id,i)=>`<a href="#read/${id}"><img class="rank-star" src="assets/images/decor/rank-${i+1}.png" alt="${i+1}"><div>${pagePhoto(id)}</div><h3>${story(id)[0]}</h3></a>`).join('')}</aside></div></div>
+ <section class="scholar-feature"><a href="#read/scholar">${referenceImage('scholar-banner','Người trẻ xếp hàng nhận học bạ, nhập vai Giám sinh Quốc Tử Giám')}</a></section>
+ <div class="editorial-wrap card-grid category-bottom">${repeated()}${repeated()}${repeated()}</div>${issuePanel()}</div>`
 }
 function multimediaPage(){
  return `<div class="editorial-wrap multimedia-page"><h1 class="multimedia-heading">${referenceImage('multimedia-title','Multimedia',true)}</h1>
@@ -106,6 +119,16 @@ function renderDocumentRoute(preserveScroll=false){
  return true
 }
 function bindDocumentControls(mount){
+ const strip=mount.querySelector('.loa-topic-area .topic-strip')
+ if(strip){
+  const range=mount.querySelector('.loa-topic-control input')
+  const sync=()=>{const max=strip.scrollWidth-strip.clientWidth;range.value=max>0?String(strip.scrollLeft/max*100):'0'}
+  strip.addEventListener('scroll',sync,{passive:true})
+  range.oninput=()=>strip.scrollLeft=(strip.scrollWidth-strip.clientWidth)*Number(range.value)/100
+  mount.querySelectorAll('[data-topic-scroll]').forEach(b=>b.onclick=()=>strip.scrollBy({left:Number(b.dataset.topicScroll)*250,behavior:reducedMotion.matches?'instant':'smooth'}))
+  mount.querySelectorAll('[data-loa-topic]').forEach(b=>b.onclick=()=>{mount.querySelectorAll('[data-loa-topic]').forEach(item=>item.setAttribute('aria-pressed',item===b));b.scrollIntoView({block:'nearest',inline:'center',behavior:reducedMotion.matches?'instant':'smooth'})})
+  requestAnimationFrame(()=>{strip.scrollLeft=170;sync()})
+ }
  mount.querySelectorAll('[data-topic]').forEach(button=>button.onclick=()=>{
   mount.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b===button))
   const i=Number(button.dataset.topic)
