@@ -5,6 +5,7 @@ stories.scholar=[['Người trẻ xếp hàng nhận học bạ, nhập vai Giá
 let documentRouteKey='', documentQuery='', mediaFilter='all'
 const draftNotes=new Map()
 function referenceImage(id,alt='',eager=false){
+ if(id==='scholar-banner')return `<img srcset="assets/images/reference/scholar-banner-1280.webp 1280w, assets/images/reference/scholar-banner-2048.webp 2048w, assets/images/reference/scholar-banner-3072.webp 3072w" sizes="100vw" src="assets/images/reference/scholar-banner-2048.webp" width="3072" height="1815" alt="${alt}" decoding="async" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
  return `<img src="assets/images/reference/${id}.webp" alt="${alt}" decoding="async" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
 }
 function pageStory(id){
@@ -27,7 +28,7 @@ function pageTopics(key){
 }
 function popularPanel(){return `<aside class="popular-panel"><h2>${t('Bài đọc nhiều','Most read')}</h2>${['cassette','vi','tet','gom'].map((id,i)=>`<a href="#read/${id}"><img class="rank-star" src="assets/images/decor/rank-${i+1}.png" alt="${i+1}"><div>${pagePhoto(id)}</div><h3>${story(id)[0]}</h3></a>`).join('')}</aside>`}
 function categoryPage(key){
- if(['loa','goc','giao'].includes(key))return loaPage(key)
+ if(['loa','goc','giao','tan'].includes(key))return loaPage(key)
  const title=nameOf(key)
  const badges={loa:'loa',goc:'goc',giao:'giao',tan:'tan'}
  const storyIds=[...new Set(['festival',...list(key)])]
@@ -53,13 +54,18 @@ function loaPage(key='loa'){
  <div class="editorial-wrap card-grid category-bottom">${repeated()}${repeated()}${repeated()}</div>${issuePanel()}</div>`
 }
 function multimediaPage(){
- return `<div class="editorial-wrap multimedia-page"><h1 class="multimedia-heading">${referenceImage('multimedia-title','Multimedia',true)}</h1>
- <div class="media-tabs" role="group" aria-label="${t('Loại nội dung','Content types')}">${[['all','Tất cả','All'],['video','Video','Video'],['infographic','Infographic','Infographic'],['photos','Ảnh','Photos'],['emagazine','Emagazine','Emagazine']].map(([id,vi,en])=>`<button data-media-filter="${id}" aria-pressed="${mediaFilter===id}">${t(vi,en)}</button>`).join('')}</div>
- <section data-media-section="video"><h2 class="media-section-title">Video <a href="#read/music">${t('Đọc bài viết','Read the story')}</a></h2><div class="media-stage">${referenceImage('meeting','Ra mắt không gian trưng bày di sản mới tại 105 Phùng Hưng',true)}<h3>Ra mắt không gian trưng bày di sản mới tại 105 Phùng Hưng</h3><em>Thu Phương</em><a class="pill" href="#read/music">${t('Đọc bài viết','Read the story')}</a><p class="asset-note">${t('Video đang được cập nhật. Bạn có thể đọc bài viết.','The video is being updated. You can read the story.')}</p></div></section>
- <section data-media-section="infographic"><h2 class="media-section-title">Infographic <a href="#read/gom">${t('Xem bài viết','View story')}</a></h2><div class="infographic-rail">${['vi','gom','chua','dao'].map(id=>`<a href="#read/${id}">${pagePhoto(id)}<div><h3>${story(id)[0]}</h3><em>Thu Phương</em></div></a>`).join('')}</div></section>
- <section data-media-section="photos"><h2 class="media-section-title">${t('Ảnh','Photos')} <a href="#photo/0">${t('Xem bộ ảnh','Open gallery')}</a></h2><div class="photo-feature"><a href="#photo/0" class="framed-photo">${image('phung')}</a><div><h3>${story('phung')[0]}</h3><em>Thu Phương</em><div class="photo-thumbnails">${['vi','dao','chua'].map((id,i)=>`<a href="#photo/${list('media').indexOf(id)}">${image(id)}</a>`).join('')}</div></div></div></section>
- <section data-media-section="emagazine"><h2 class="media-section-title">Emagazine</h2><div class="emagazine-feature">${editorialCard('music','lead')}</div><div class="card-grid emagazine-grid">${['vi','dao','chua'].map(id=>editorialCard(id)).join('')}</div></section></div>${issuePanel()}`
+ const mediaTitle=t('Ra mắt không gian trưng bày di sản mới tại 105 Phùng Hưng','A new heritage exhibition space opens at 105 Phùng Hưng')
+ const mediaIntro=t('Tối 17/12/2026, UBND phường Hoàn Kiếm (Hà Nội) tổ chức khai mạc Không gian trưng bày Di tích cách mạng Trụ sở Tòa soạn Báo Tin tức tại số 105 Phùng Hưng, nhân kỷ niệm 80 năm Ngày Toàn quốc kháng chiến (19/12/1946 - 19/12/2026). Không gian trưng bày giới thiệu những dấu ấn lịch sử của báo chí cách mạng Việt Nam thông qua hệ thống tư liệu, hình ảnh, hiện vật kết hợp công nghệ trình chiếu và các hoạt động trải nghiệm dành cho công chúng.','On 17 December 2026, Hoàn Kiếm ward opened a heritage exhibition at 105 Phùng Hưng to mark the 80th anniversary of National Resistance Day. Documents, photographs, objects, projections and public activities explore the history of Vietnamese journalism.')
+ const arrow=direction=>`<svg viewBox="0 0 24 32" aria-hidden="true"><path d="${direction<0?'M19 3 5 16l14 13':'M5 3l14 13L5 29'}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+ const sectionHead=(type,label)=>`<h2 class="media-section-title">${label}<button data-show-media="${type}">${t('Xem tất cả','View all')}</button></h2>`
+ const miniCard=()=>`<a href="#read/phung" class="media-small-card"><div>${referenceImage('weaving-full')}</div><h3>${mediaTitle}</h3><em>Thu Phương</em></a>`
+ return `<div class="multimedia-page media-reference"><h1 class="multimedia-heading">${referenceImage('multimedia-title','Multimedia',true)}</h1><div class="editorial-wrap"><div class="media-tabs" role="group" aria-label="${t('Loại nội dung','Content types')}">${[['all','Tất cả','All'],['video','Video','Video'],['infographic','Infographic','Infographic'],['photos','Ảnh','Photos'],['emagazine','Emagazine','Emagazine']].map(([id,vi,en])=>`<button data-media-filter="${id}" aria-pressed="${mediaFilter===id}">${t(vi,en)}</button>`).join('')}</div></div>
+ <section data-media-section="video" class="video-reference"><div class="editorial-wrap">${sectionHead('video','Video')}</div><div class="video-deck" data-video-index="0" tabindex="0" aria-label="${t('Bài viết video nổi bật','Featured video stories')}"><button class="video-peek previous" data-video-step="-1" aria-label="${t('Bài trước','Previous story')}">${referenceImage('meeting')}</button><a href="#read/phung" class="video-main">${referenceImage('meeting',mediaTitle,true)}</a><button class="video-peek next" data-video-step="1" aria-label="${t('Bài sau','Next story')}">${referenceImage('meeting')}</button><button class="media-arrow previous" data-video-step="-1" aria-label="${t('Bài trước','Previous story')}">${arrow(-1)}</button><button class="media-arrow next" data-video-step="1" aria-label="${t('Bài sau','Next story')}">${arrow(1)}</button></div><div class="video-caption"><a href="#read/phung"><h3>${mediaTitle}</h3></a><em>Thu Phương</em><a class="pill" href="#read/phung">${t('Đọc bài viết','Read the story')}</a></div></section>
+ <section data-media-section="infographic" class="editorial-wrap infographic-reference">${sectionHead('infographic','Infographic')}<div class="media-rail-shell"><div class="infographic-rail">${Array.from({length:6},()=>`<a href="#read/phung">${referenceImage('weaving-full')}<div><h3>${mediaTitle}</h3><em>Thu Phương</em></div></a>`).join('')}</div><button class="media-arrow next" data-scroll-rail="infographic" aria-label="${t('Xem tiếp infographic','More infographics')}">${arrow(1)}</button></div></section>
+ <section data-media-section="photos" class="editorial-wrap photos-reference">${sectionHead('photos',t('Ảnh','Photos'))}<div class="photo-feature"><a href="#photo/weaving" class="framed-photo">${referenceImage('weaving-full',mediaTitle)}</a><div class="photo-feature-copy"><h3>${mediaTitle}</h3><em>Thu Phương</em><div class="media-rail-shell"><div class="photo-thumbnails">${Array.from({length:5},()=>`<a href="#photo/weaving">${referenceImage('weaving-full')}</a>`).join('')}</div><button class="media-arrow next" data-scroll-rail="photos" aria-label="${t('Xem tiếp ảnh','More photos')}">${arrow(1)}</button></div></div></div></section>
+ <section data-media-section="emagazine" class="editorial-wrap emagazine-reference">${sectionHead('emagazine','Emagazine')}<a href="#read/phung" class="media-emagazine-main"><div>${referenceImage('weaving-full',mediaTitle)}</div><div class="media-emagazine-copy"><h3>${mediaTitle}</h3><p>${mediaIntro}</p><em>Thu Phương</em></div></a><div class="media-emagazine-grid">${Array.from({length:3},miniCard).join('')}</div></section></div>${issuePanel()}`
 }
+
 function articlePage(id){
  const music=id==='music',title=pageStory(id)[0],intro=pageStory(id)[1],byline=music?'Hà Phương':'Thu Phương'
  const hero=music?referenceImage('music-hero',title,true):pagePhoto(id,title,true)
@@ -123,12 +129,27 @@ function bindDocumentControls(mount){
  const strip=mount.querySelector('.loa-topic-area .topic-strip')
  if(strip){
   const range=mount.querySelector('.loa-topic-control input')
-  const sync=()=>{const max=strip.scrollWidth-strip.clientWidth;range.value=max>0?String(strip.scrollLeft/max*100):'0'}
+  const controls=range.parentElement
+  const sync=()=>{const max=strip.scrollWidth-strip.clientWidth;range.value=max>0?String(strip.scrollLeft/max*100):'0';controls.hidden=innerWidth>=1024&&max<=2}
   strip.addEventListener('scroll',sync,{passive:true})
   range.oninput=()=>strip.scrollLeft=(strip.scrollWidth-strip.clientWidth)*Number(range.value)/100
   mount.querySelectorAll('[data-topic-scroll]').forEach(b=>b.onclick=()=>strip.scrollBy({left:Number(b.dataset.topicScroll)*250,behavior:reducedMotion.matches?'instant':'smooth'}))
   mount.querySelectorAll('[data-loa-topic]').forEach(b=>b.onclick=()=>{mount.querySelectorAll('[data-loa-topic]').forEach(item=>item.setAttribute('aria-pressed',item===b));b.scrollIntoView({block:'nearest',inline:'center',behavior:reducedMotion.matches?'instant':'smooth'})})
-  requestAnimationFrame(()=>{strip.scrollLeft=170;sync()})
+  const layoutTopics=()=>{
+   const badge=mount.querySelector('.category-badge'),rect=badge.getBoundingClientRect()
+   const isGoc=badge.classList.contains('badge-goc'),isGiao=badge.classList.contains('badge-giao'),isTan=badge.classList.contains('badge-tan')
+   const desired=rect.left+rect.width*(isGoc ? .60 : isGiao ? .342 : isTan ? .40 : .309)+(isGoc?18:isGiao?8:0)
+   strip.parentElement.style.setProperty('--topic-inset',Math.ceil(desired+16)+'px')
+   if(innerWidth>=1024)strip.scrollLeft=0
+   else{
+    const target=mount.querySelector(`[data-loa-topic="${isGoc?2:1}"]`)
+    strip.scrollLeft=Math.max(0,target.getBoundingClientRect().left+strip.scrollLeft-desired)
+   }
+   sync()
+  }
+  requestAnimationFrame(layoutTopics)
+  const topicResize=new ResizeObserver(()=>{if(!strip.isConnected){topicResize.disconnect();return}layoutTopics()})
+  topicResize.observe(mount.querySelector('.category-heading'))
  }
  mount.querySelectorAll('[data-topic]').forEach(button=>button.onclick=()=>{
   mount.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b===button))
@@ -143,6 +164,16 @@ function bindDocumentControls(mount){
  }
  mount.querySelectorAll('[data-media-filter]').forEach(button=>button.onclick=()=>{mediaFilter=button.dataset.mediaFilter;applyMedia()})
  applyMedia()
+ mount.querySelectorAll('[data-show-media]').forEach(button=>button.onclick=()=>{
+  const tab=mount.querySelector(`[data-media-filter="${button.dataset.showMedia}"]`)
+  tab?.click()
+ })
+ bindMagazineMedia(mount)
+ mount.querySelectorAll('[data-scroll-rail]').forEach(button=>button.onclick=()=>{
+  const rail=button.parentElement.querySelector(button.dataset.scrollRail==='photos'?'.photo-thumbnails':'.infographic-rail')
+  const end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2
+  rail.scrollTo({left:end?0:rail.scrollLeft+rail.clientWidth*.7,behavior:reducedMotion.matches?'instant':'smooth'})
+ })
  const copy=mount.querySelector('[data-copy-link]')
  if(copy)copy.onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);copy.textContent='✓';copy.ariaLabel=t('Đã sao chép liên kết','Link copied')}
@@ -166,3 +197,150 @@ function bindDocumentControls(mount){
   }
  }
 }
+
+/* Pointer-driven magazine galleries. All records use existing local imagery. */
+function bindMagazineMedia(mount){
+ const records=[
+  {id:'phung',src:'assets/images/reference/meeting.webp'},
+  {id:'music',src:'assets/images/reference/music-stage.webp'},
+  {id:'festival',src:'assets/images/reference/festival.webp'}
+ ].map(item=>({...item,title:pageStory(item.id)[0],intro:pageStory(item.id)[1]}))
+ const wrap=(n,length)=>(n%length+length)%length
+ const deck=mount.querySelector('.video-deck')
+ if(deck){
+  deck.querySelectorAll('.video-main,.video-peek').forEach(node=>node.remove())
+  const track=document.createElement('div');track.className='magazine-video-track';deck.prepend(track)
+  const panels=Array.from({length:5},()=>{const a=document.createElement('a');a.className='magazine-video-panel';a.innerHTML='<img draggable="false" decoding="async">';track.append(a);return a})
+  const caption=mount.querySelector('.video-caption')
+  let active=0,offset=0,gesture=null,animation=0,suppress=false,frame=0,pending=0
+  const distance=()=>deck.clientWidth*(innerWidth>=1024?.55:.60)
+  const paint=value=>{
+   offset=value
+   panels.forEach((panel,i)=>{
+    const relative=i-2+value/distance(),depth=Math.min(1,Math.abs(relative))
+    panel.style.transform=`translate3d(${(i-2)*distance()+value}px,0,0) perspective(900px) rotateY(${-Math.sign(relative)*(innerWidth>=1024?28:48)*depth}deg) scale(${1-(innerWidth>=1024?.04:.22)*depth})`
+    panel.style.zIndex=String(10-Math.round(Math.abs(relative)*2))
+   })
+  }
+  const refresh=()=>{
+   deck.dataset.videoIndex=String(active)
+   panels.forEach((panel,i)=>{
+    const item=records[wrap(active+i-2,records.length)],img=panel.firstElementChild
+    panel.href='#read/'+item.id;img.src=item.src;img.alt=item.title
+    panel.tabIndex=i===2?0:-1;panel.setAttribute('aria-hidden',String(i!==2))
+   })
+   const item=records[active]
+   caption.querySelector('h3').textContent=item.title
+   caption.querySelectorAll('a').forEach(a=>a.href='#read/'+item.id)
+   caption.querySelector('em').textContent=active===1?'Hà Phương':'Thu Phương'
+   paint(0)
+  }
+  const move=step=>{
+   if(animation)return
+   const start=offset,target=-step*distance(),began=performance.now()
+   const finish=()=>{animation=0;active=wrap(active+step,records.length);refresh()}
+   if(reducedMotion.matches){finish();return}
+   const tick=now=>{
+    const progress=Math.min(1,(now-began)/340)
+    paint(start+(target-start)*(1-(1-progress)**3))
+    if(progress<1&&deck.isConnected)animation=requestAnimationFrame(tick);else finish()
+   }
+   animation=requestAnimationFrame(tick)
+  }
+  deck.querySelectorAll('[data-video-step]').forEach(button=>button.onclick=()=>move(Number(button.dataset.videoStep)))
+  deck.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}
+  deck.ondragstart=e=>e.preventDefault()
+  deck.onpointerdown=e=>{
+   if(animation||!e.isPrimary||e.button!==0||e.target.closest('button'))return
+   suppress=false;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dragging:false}
+  }
+  deck.onpointermove=e=>{
+   if(gesture?.id!==e.pointerId)return
+   const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y
+   if(!gesture.dragging){
+    if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){gesture=null;return}
+    if(Math.abs(dx)<8)return
+    gesture.dragging=true;suppress=true;deck.setPointerCapture(e.pointerId);deck.classList.add('is-dragging')
+   }
+   pending=Math.max(-distance(),Math.min(distance(),dx))
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint(pending)})
+  }
+  const finish=e=>{
+   if(gesture?.id!==e.pointerId)return
+   const dx=e.clientX-gesture.x,dragging=gesture.dragging
+   gesture=null;deck.classList.remove('is-dragging');cancelAnimationFrame(frame);frame=0
+   if(dragging)move(e.type==='pointerup'&&Math.abs(dx)>Math.min(90,distance()*.18)?-Math.sign(dx):0)
+  }
+  deck.onpointerup=finish;deck.onpointercancel=finish;deck.onlostpointercapture=finish
+  deck.onpointerleave=e=>{if(gesture&&!gesture.dragging)gesture=null}
+  deck.addEventListener('click',e=>{if(suppress&&e.detail){e.preventDefault();e.stopPropagation();suppress=false}},true)
+  refresh()
+ }
+ const feature=mount.querySelector('.photo-feature')
+ if(feature){
+  const photos=[
+   {id:'phung',src:'assets/images/reference/weaving-full.webp'},
+   {id:'dao',src:'assets/images/articles/dao.webp'},
+   {id:'chua',src:'assets/images/articles/chua.webp'},
+   {id:'mua',src:'assets/images/articles/mua.webp'}
+  ].map(item=>({...item,title:pageStory(item.id)[0],intro:pageStory(item.id)[1]}))
+  const large=feature.querySelector('.framed-photo'),copy=feature.querySelector('.photo-feature-copy'),rail=feature.querySelector('.photo-thumbnails')
+  const intro=document.createElement('p');intro.className='photo-feature-intro';copy.querySelector('h3').after(intro)
+  copy.querySelector('em').remove()
+  const mainButton=document.createElement('button');mainButton.type='button';mainButton.className=large.className;large.replaceWith(mainButton)
+  let active=0
+  rail.replaceChildren()
+  const thumbs=photos.map((item,i)=>{
+   const button=document.createElement('button');button.type='button';button.innerHTML='<img draggable="false" loading="lazy" decoding="async">'
+   button.firstChild.src=item.src;button.firstChild.alt=item.title
+   button.ariaLabel=t('Xem ảnh: ','View image: ')+item.title
+   button.onclick=()=>show(i);rail.append(button);return button
+  })
+  function show(index){
+   active=wrap(index,photos.length);feature.dataset.photoIndex=String(active)
+   const item=photos[active]
+   mainButton.innerHTML='<img draggable="false" decoding="async">';mainButton.firstChild.src=item.src;mainButton.firstChild.alt=item.title
+   if(!reducedMotion.matches)mainButton.firstChild.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'})
+   mainButton.ariaLabel=t('Phóng to ảnh: ','Enlarge image: ')+item.title
+   copy.querySelector('h3').textContent=item.title;intro.textContent=item.intro
+   thumbs.forEach((button,i)=>{button.setAttribute('aria-pressed',String(active===i));button.style.order=String(wrap(i-active-1,photos.length));button.hidden=i===active})
+   rail.scrollLeft=0
+  }
+  const next=feature.querySelector('[data-scroll-rail]');next.removeAttribute('data-scroll-rail');next.onclick=()=>show(active+1)
+  mainButton.onclick=()=>openMagazineImage(photos,active)
+  feature.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(active+(e.key==='ArrowRight'?1:-1))}}
+  show(0)
+ }
+ const articleImages=[...mount.querySelectorAll('.article-body figure img')]
+ articleImages.forEach((img,index)=>{
+  const button=document.createElement('button');button.type='button';button.className='article-image-zoom';button.ariaLabel=t('Phóng to ảnh','Enlarge image')
+  img.replaceWith(button);button.append(img)
+  button.onclick=()=>openMagazineImage(articleImages.map(image=>({src:image.currentSrc||image.src,title:image.closest('figure').querySelector('figcaption')?.textContent||image.alt||mount.querySelector('h1').textContent})),index)
+ })
+}
+function openMagazineImage(items,index=0){
+ let viewer=document.querySelector('#magazine-image-viewer')
+ if(!viewer){
+  viewer=document.createElement('dialog');viewer.id='magazine-image-viewer';viewer.setAttribute('aria-label',t('Xem ảnh phóng to','Image viewer'))
+  viewer.innerHTML='<button class="zoom-close" type="button">×</button><button class="zoom-prev" type="button">‹</button><figure><img decoding="async"><figcaption aria-live="polite"></figcaption></figure><button class="zoom-next" type="button">›</button>'
+  document.body.append(viewer)
+ }
+ const previousFocus=document.activeElement
+ const show=step=>{
+  index=(index+step+items.length)%items.length
+  const item=items[index],img=viewer.querySelector('img');img.src=item.src;img.alt=item.title
+  viewer.querySelector('figcaption').textContent=`${item.title} · ${index+1} / ${items.length}`
+  viewer.querySelectorAll('.zoom-prev,.zoom-next').forEach(button=>button.hidden=items.length<2)
+ }
+ viewer.querySelector('.zoom-close').ariaLabel=t('Đóng ảnh','Close image')
+ viewer.querySelector('.zoom-prev').ariaLabel=t('Ảnh trước','Previous image')
+ viewer.querySelector('.zoom-next').ariaLabel=t('Ảnh sau','Next image')
+ viewer.querySelector('.zoom-close').onclick=()=>viewer.close()
+ viewer.querySelector('.zoom-prev').onclick=()=>show(-1)
+ viewer.querySelector('.zoom-next').onclick=()=>show(1)
+ viewer.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(e.key==='ArrowRight'?1:-1)}}
+ viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+ viewer.onclose=()=>{document.documentElement.classList.remove('image-viewer-open');previousFocus?.focus({preventScroll:true})}
+ show(0);viewer.showModal();document.documentElement.classList.add('image-viewer-open');viewer.querySelector('.zoom-close').focus()
+}
+

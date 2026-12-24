@@ -358,6 +358,9 @@ function route(){
  }else if(type==='section'&&Object.hasOwn(categories,key)){
  title=nameOf(key)
  html=key==='media'?`<div class="gallery">${list(key).map((id,i)=>`<a href="#photo/${i}">${image(id)}${story(id)[0]}</a>`).join('')}</div>`:list(key).map(id=>row(id)).join('')
+ }else if(type==='photo'&&key==='weaving'){
+ title=t('Ra mắt không gian trưng bày di sản mới tại 105 Phùng Hưng','A new heritage exhibition at 105 Phùng Hưng')
+ html=`<div class="viewer">${referenceImage('weaving-full',title,true)}${link('phung',button(more))}</div>`
  }else if(type==='photo'&&/^\d$/.test(key)&&list('media')[key]){
  const items=list('media'),i=+key,id=items[i]
  title=story(id)[0]
