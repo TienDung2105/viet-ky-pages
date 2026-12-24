@@ -65,7 +65,7 @@ const author = '<em>Thu Phương</em>'
 const button = label => `<span class="pill">${label}<i aria-hidden="true">›</i></span>`
 const logo = `<a href="#" class="brand"><img src="assets/images/branding/logo.webp" decoding="async" alt="Việt Ký">${image('mast','Tạp chí điện tử Việt Ký – Cục Di sản văn hóa | Bộ Văn hóa, Thể thao và Du lịch',true)}</a>`
 function heading(key){
- return `<h2><a href="#section/${key}">${bilingual(image(key,categories[key][0]),categories[key][1])}</a><a class="all" href="#section/${key}">${bilingual(...labels.all)}</a></h2>`
+ return `<h2><a href="#section/${key}">${bilingual(image(key,categories[key][0]),categories[key][1])}</a><a class="all" href="#section/${key}">${bilingual(...(key==='giao'?labels.more:labels.all))}</a></h2>`
 }
 function row(id,translate=false){
  const [title,intro]=translate ? [field(id),field(id,1)] : story(id)
@@ -112,7 +112,7 @@ $('#site').innerHTML=`
  <div class="grid">${section('giao')}<aside class="rank"><div><button>${bilingual('Đọc nhiều','Most read')}</button><button>${bilingual('Bình luận nhiều','Most discussed')}</button></div><ol></ol></aside></div>
  <div class="grid home-tan"><section class="voices">${heading('tan')}<div>${['dao','phung','mua'].map(id=>link(id,`<div class="photo">${image(id)}</div><h3>${field(id)}</h3>${author}`)).join('')}</div></section><aside class="tags"><h2>TAGS HOT TREND</h2>${tags.map(tag=>`<a href="#${tag[2]}">${bilingual(...tag)}</a>`).join('')}</aside></div>
  </div>
- <section class="media"><div><h2>${bilingual(image('media','Multimedia'),'Multimedia')}</h2><a href="#section/media">${button(bilingual(...labels.all))}</a></div>
+ <section class="media"><div><h2>${bilingual(image('media','Multimedia'),'Multimedia')}</h2><a href="#section/media">${button(bilingual(...labels.more))}</a></div>
  <div class="rail">${list('media').map((id,i)=>`<a href="#photo/${i}">${image(id)}<h3>${field(id)}</h3>${author}<span>↗</span></a>`).join('')}</div></section>
  <section class="issue wrap">${issuePhoto}<div><div>${bilingual(referenceImage('january-heading','Tạp chí Việt Ký số tháng 1'),'Việt Ký · December')}</div><p>${bilingual('Đón đọc Tạp chí Việt Ký số 15<br>Phát hành tháng 1/2027.','Việt Ký No. 15 · January 2027')}</p><a href="#order">${bilingual(...labels.order)}</a></div></section>
 </main><main id="document-page" hidden tabindex="-1"></main>
