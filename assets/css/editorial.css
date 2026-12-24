@@ -156,6 +156,23 @@ header{background:var(--paper-color);border-bottom:1px solid var(--ink)}
 @media(prefers-reduced-motion:reduce){.editorial-photo>img{transition:none}}
 
 /* Home Giao thời follows the supplied two-story panel. */
+.loa-page.goc-page .category-badge{width:590px;height:310px;top:15px;left:max(3%,calc((100% - 1290px)/2))}
+.loa-page.goc-page .category-badge>img{clip-path:polygon(0 0,100% 0,100% 54%,64% 54%,64% 100%,0 100%)}
+.loa-page.goc-page .category-badge h1{font-size:48px;left:53%;width:37%;top:66px}
+.loa-page.goc-page .category-heading{height:172px}
+.loa-page.goc-page .category-body{margin-top:38px}
+@media(max-width:1100px){
+ .loa-page.goc-page .category-badge{width:480px;height:260px;top:12px;left:3%}
+ .loa-page.goc-page .category-badge h1{font-size:42px;top:60px}
+ .loa-page.goc-page .category-heading{height:155px}
+}
+@media(max-width:600px){
+ .loa-page.goc-page .category-heading{height:142px}
+ .loa-page.goc-page .category-badge{width:385px;height:210px;max-width:100%;top:8px;left:0;z-index:3}
+ .loa-page.goc-page .category-badge h1{font-size:32px;top:43px}
+ .loa-page.goc-page .topic-strip{padding-left:47%;z-index:0}
+ .loa-page.goc-page .category-body{margin-top:28px}
+}
 .loa-page{--loa-red:#c43d21;--loa-border:#df4529;--loa-rule:#e58e7c;--loa-topic:#eea99b;--loa-body:#101510;--loa-ink:#004b40}
 .loa-page .category-heading{height:172px}
 .loa-page .category-badge{left:max(4%,calc((100% - 1240px)/2));top:8px;width:510px;height:280px;z-index:3}
