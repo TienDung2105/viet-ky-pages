@@ -46,6 +46,7 @@ const nearby='IntersectionObserver' in window ? new IntersectionObserver(entries
 },{rootMargin:'350px 0px'}) : null
 let buildingHome=true
 function image(id,alt='',eager=false){
+ if(['music','festival','scholar'].includes(id))return referenceImage(({music:'music-stage',festival:'festival',scholar:'scholar-banner'})[id],alt,eager)
  const base='assets/images/'+imageFolder(id)+'/'+id
  const variants=responsiveImages[id]
  let sources=''
@@ -83,7 +84,7 @@ const tags = [
  ['Làng nghề truyền thống','Traditional craft villages','topic/8']
 ]
 const related = {1:['mua','gom'],5:['gom','chua'],7:['cho','tet'],8:['gom','mua','chua']}
-const issuePhoto = '<img srcset="assets/images/magazine/viet-ky-15-800.webp 800w, assets/images/magazine/viet-ky-15.webp 1560w" sizes="(max-width:760px) 95vw, 740px" src="assets/images/magazine/viet-ky-15.webp" width="1560" height="878" style="height:auto" decoding="async" alt="Việt Ký · 15 · 12/2026" loading="lazy">'
+const issuePhoto = '<img src="assets/images/reference/issue-january.webp" width="1058" height="550" style="height:auto" alt="Việt Ký số 15, tháng 1/2027" loading="lazy">' 
 function contactIcon(name){
  const paths={
   pin:'M12 2a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM5 20l4-1 1 1-2 1h8l-2-1 1-1 4 1v2H5Z',
@@ -99,9 +100,9 @@ $('#site').innerHTML=`
  <a class="search" href="#search" aria-label="${t(...labels.search)}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/></svg><span>${bilingual(...labels.search)}</span></a>
  <a class="lang" href="?lang=${t('en','vi')}" aria-label="${t('English','Tiếng Việt')}">${bilingual('<b>VN</b> | EN','VN | <b>EN</b>')}</a>
  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="24" height="24" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div>
- <nav id="nav"><a href="#about">${bilingual(...labels.about)}</a>${Object.keys(categories).map(k=>`<a href="#section/${k}">${bilingual(...categories[k])}</a>`).join('')}</nav>
+ <nav id="nav"><a href="#about">${bilingual(...labels.about)}</a>${Object.keys(categories).filter(k=>k!=='da').map(k=>`<a href="#section/${k}">${bilingual(...categories[k])}</a>`).join('')}</nav>
 </div></header>
-<main>
+<main id="home-page">
  <div class="wrap">
  <section class="hero" aria-label="${t('Tin nổi bật','Featured')}"><div id="feature" aria-live="polite"></div><div id="dots"></div></section>
  <div class="grid"><div>${section('loa')}${section('goc')}</div>
@@ -109,13 +110,12 @@ $('#site').innerHTML=`
  <section class="wide"><button aria-label="${t('Ảnh trước','Previous')}" data-step="-1">‹</button><div id="banner"></div><button aria-label="${t('Ảnh sau','Next')}" data-step="1">›</button></section>
  <div class="wrap">
  <div class="grid">${section('giao')}<aside class="rank"><div><button>${bilingual('Đọc nhiều','Most read')}</button><button>${bilingual('Bình luận nhiều','Most discussed')}</button></div><ol></ol></aside></div>
- <section class="voices">${heading('da')}<div>${list('da').slice(0,4).map(id=>link(id,`<div class="photo">${image(id)}</div><h3>${field(id)}</h3>${author}`)).join('')}</div></section>
- <div class="grid">${section('tan')}<aside class="tags"><h2>TAGS HOT TREND</h2>${tags.map(tag=>`<a href="#${tag[2]}">${bilingual(...tag)}</a>`).join('')}</aside></div>
+ <div class="grid home-tan"><section class="voices">${heading('tan')}<div>${['dao','phung','mua'].map(id=>link(id,`<div class="photo">${image(id)}</div><h3>${field(id)}</h3>${author}`)).join('')}</div></section><aside class="tags"><h2>TAGS HOT TREND</h2>${tags.map(tag=>`<a href="#${tag[2]}">${bilingual(...tag)}</a>`).join('')}</aside></div>
  </div>
  <section class="media"><div><h2>${bilingual(image('media','Multimedia'),'Multimedia')}</h2><a href="#section/media">${button(bilingual(...labels.all))}</a></div>
  <div class="rail">${list('media').map((id,i)=>`<a href="#photo/${i}">${image(id)}<h3>${field(id)}</h3>${author}<span>↗</span></a>`).join('')}</div></section>
- <section class="issue wrap">${issuePhoto}<div><div>${bilingual(image('dec','Tạp chí Việt Ký số tháng 12'),'Việt Ký · December')}</div><p>${bilingual('Đón đọc Tạp chí Việt Ký số 15<br>Phát hành tháng 12/2026.','Việt Ký No. 15 · December 2026')}</p><a href="#order">${bilingual(...labels.order)}</a></div></section>
-</main>
+ <section class="issue wrap">${issuePhoto}<div><div>${bilingual(referenceImage('january-heading','Tạp chí Việt Ký số tháng 1'),'Việt Ký · December')}</div><p>${bilingual('Đón đọc Tạp chí Việt Ký số 15<br>Phát hành tháng 1/2027.','Việt Ký No. 15 · January 2027')}</p><a href="#order">${bilingual(...labels.order)}</a></div></section>
+</main><main id="document-page" hidden tabindex="-1"></main>
 <footer><div class="wrap">${logo}<div class="contact"><div><b>${bilingual('GIẤY PHÉP','LICENCE')}</b>
  <p><b>${bilingual('Cơ quan chủ quản','Publisher')}:</b> ${bilingual('Cục Di sản văn hóa','Department of Cultural Heritage')}</p>
  <p><b>${bilingual('Số giấy phép','Licence number')}:</b> 99/GP-BTTTT ${bilingual('ngày','dated')} 09/09/2023</p>
@@ -153,7 +153,7 @@ function carousel(track,items,render,dots){
  function schedule(){
   clearTimeout(timer)
   const ticket=++cycle
-  if(hovered||touching||document.hidden)return
+  if(hovered||touching||document.hidden||root.closest("[hidden]")||reducedMotion.matches||root.contains(document.activeElement))return
   timer=setTimeout(()=>go(current+1,1,ticket),3000)
  }
  root.addEventListener('pointerenter',e=>{
@@ -163,6 +163,9 @@ function carousel(track,items,render,dots){
   if(e.pointerType==='mouse'){hovered=false;schedule()}
  })
  document.addEventListener('visibilitychange',schedule)
+ document.addEventListener('pagechange',schedule)
+ root.addEventListener('focusin',schedule)
+ root.addEventListener('focusout',()=>requestAnimationFrame(schedule))
  schedule()
  async function go(index,direction,autoTicket){
   if(autoTicket===undefined)schedule()
@@ -312,6 +315,7 @@ $('.lang').addEventListener('click',event=>{
  try{history.replaceState(history.state,'',url)}
  catch(error){if(error.name!=='SecurityError')throw error}
  syncLanguage()
+ if(document.body.dataset.page!=="home")renderDocumentRoute(true)
 })
 window.addEventListener('popstate',()=>{
  const next=Number(new URLSearchParams(location.search).get('lang')==='en')
@@ -332,6 +336,8 @@ dialog.onclick=e=>{
  if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeReader()}}
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
 function route(){
+ if(renderDocumentRoute())return
+ showHomePage()
  const {about,search,more,address,order}=Object.fromEntries(
   Object.entries(labels).map(([key,values])=>[key,values[locale]])
  )
@@ -357,7 +363,7 @@ function route(){
  html=`${logo}<p>${t('Việt Ký kể chuyện văn hóa Việt qua những phiên chợ, làng nghề, nghi lễ và ký ức gia đình. Từ một mảnh gốm trên mái chùa đến tiếng khèn gọi bạn, mỗi bài viết mời bạn nhìn gần hơn vào đời sống của một vùng đất.','Việt Ký explores Vietnamese culture through markets, workshops, ceremonies and family memories. Each story takes a closer look at the people and places behind a tradition.')}</p><p>${address}</p><a href="mailto:${email}">${email}</a> · <a href="tel:0374439694">0374439694</a>`
  }else if(type==='order'){
  title=order
- html=`${issuePhoto}<p>${t('Đặt số 15 tháng 12/2026 qua email của tòa soạn. Vui lòng ghi số lượng và địa chỉ nhận trong thư để tòa soạn xác nhận giá và phí giao hàng.','To order the December 2026 issue, include your quantity and delivery address in the email. Contact the editors for pricing and shipping.')}</p><a class="pill" href="mailto:${email}?subject=${encodeURIComponent(order+' Việt Ký · 15 · 12/2026')}">${t('Soạn email','Compose email')}</a><p>${email} · <a href="tel:0374439694">0374439694</a></p>`
+ html=`${issuePhoto}<p>${t('Đặt số 15 tháng 1/2027 qua email của tòa soạn. Vui lòng ghi số lượng và địa chỉ nhận trong thư để tòa soạn xác nhận giá và phí giao hàng.','To order the January 2027 issue, include your quantity and delivery address in the email. Contact the editors for pricing and shipping.')}</p><a class="pill" href="mailto:${email}?subject=${encodeURIComponent(order+' Việt Ký · 15 · 1/2027')}">${t('Soạn email','Compose email')}</a><p>${email} · <a href="tel:0374439694">0374439694</a></p>`
  }else if(type==='search'){
  title=search
  html=`<input type="search" aria-label="${search}" placeholder="${t('Tên bài viết, địa danh…','Story title, place…')}"><div id="results" aria-live="polite"></div>`
