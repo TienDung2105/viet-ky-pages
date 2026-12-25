@@ -44,10 +44,13 @@ function loadPhoto(img){
 const nearby='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
  for(const entry of entries)if(entry.isIntersecting)loadPhoto(entry.target)
 },{rootMargin:'350px 0px'}) : null
+const imageSizes={"autumn-1500":[1500,726],"autumn-900":[900,435],"autumn":[2096,1014],"cassette":[486,324],"cho":[390,293],"chua":[600,399],"dao":[932,525],"gom":[410,284],"gong":[480,296],"mua":[702,471],"phung":[1000,667],"tet":[400,266],"vi":[369,246],"headline-600":[600,150],"headline":[1202,300],"hero-600":[600,567],"hero":[1003,948],"da":[410,162],"giao":[422,162],"goc":[421,162],"loa":[507,159],"media":[804,184],"tan":[353,164],"logo":[461,308],"mast":[794,146],"dec":[1103,293],"viet-ky-15-800":[800,450],"viet-ky-15":[1560,878]}
 let buildingHome=true
 function image(id,alt='',eager=false){
  if(['music','festival','scholar'].includes(id))return referenceImage(({music:'music-stage',festival:'festival',scholar:'scholar-banner'})[id],alt,eager)
  const base='assets/images/'+imageFolder(id)+'/'+id
+ const [width,height]=imageSizes[id]||[0,0]
+ const dimensions=width?`width="${width}" height="${height}"`:''
  const variants=responsiveImages[id]
  let sources=''
  if(variants){
@@ -56,9 +59,9 @@ function image(id,alt='',eager=false){
   sources=`srcset="${srcset}" sizes="${sizes}"`
  }
  if(buildingHome && nearby && !eager && !variants && imageFolder(id)==='articles'){
-  return `<img data-src="${base}.webp" alt="${alt}" decoding="async">`
+  return `<img ${dimensions} data-src="${base}.webp" alt="${alt}" decoding="async">`
  }
- return `<img ${sources} src="${base}.webp" alt="${alt}" decoding="async" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
+ return `<img ${dimensions} ${sources} src="${base}.webp" alt="${alt}" decoding="async" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
 }
 const link = (id,html,cls='') => `<a class="${cls}" href="#read/${id}">${html}</a>`
 const author = '<em>Thu Phương</em>'

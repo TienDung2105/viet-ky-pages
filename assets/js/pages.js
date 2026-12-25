@@ -4,9 +4,14 @@ stories.festival=[[referenceContent.festivalTitle,referenceContent.festivalIntro
 stories.scholar=[['Người trẻ xếp hàng nhận học bạ, nhập vai Giám sinh Quốc Tử Giám','Trải nghiệm văn hóa tại Văn Miếu – Quốc Tử Giám.'],['Young visitors step into the life of a Quốc Tử Giám scholar','A cultural experience at Văn Miếu – Quốc Tử Giám.']]
 let documentRouteKey='', documentQuery='', mediaFilter='all'
 const draftNotes=new Map()
+// Bounded DOM cache preserves decoded images and bound controls on revisits.
+const documentViews=new Map()
+const maxDocumentViews=8
+const referenceImageSizes={"badge-giao":[820,460],"badge-goc":[900,476],"badge-loa":[810,424],"badge-tan":[740,490],"chua-giao":[585,387],"clock":[1091,1091],"drum":[1640,1640],"festival":[501,313],"issue-january":[1058,550],"january-heading":[690,200],"meeting":[1011,510],"multimedia-title":[776,218],"music-hero":[2631,1713],"music-show":[851,316],"music-stage":[900,587],"paper":[1024,1000],"scholar-banner-1280":[1280,756],"scholar-banner-2048":[2048,1210],"scholar-banner-3072":[3072,1815],"scholar-banner":[1639,968],"speaker":[600,451],"textile":[512,512],"weaving-full":[615,410],"weaving":[616,410]}
 function referenceImage(id,alt='',eager=false){
  if(id==='scholar-banner')return `<img srcset="assets/images/reference/scholar-banner-1280.webp 1280w, assets/images/reference/scholar-banner-2048.webp 2048w, assets/images/reference/scholar-banner-3072.webp 3072w" sizes="100vw" src="assets/images/reference/scholar-banner-2048.webp" width="3072" height="1815" alt="${alt}" decoding="async" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
- return `<img src="assets/images/reference/${id}.webp" alt="${alt}" decoding="async" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
+ const [width,height]=referenceImageSizes[id]||[0,0]
+ return `<img ${width?`width="${width}" height="${height}"`:""} src="assets/images/reference/${id}.webp" alt="${alt}" decoding="async" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
 }
 function pageStory(id){
  if(id==='music')return [referenceContent.title,referenceContent.intro]
@@ -107,22 +112,39 @@ function renderDocumentRoute(preserveScroll=false){
  if(!category&&!article)return false
  const mount=document.querySelector('#document-page')
  if(!mount)return false
- const scroll=window.scrollY,routeKey=location.hash
+ const scroll=window.scrollY,routeKey=location.hash,cacheKey=locale+'|'+routeKey
  const title=category?nameOf(key==='da'?'tan':key):pageStory(key)[0]
  menu(false)
  if(dialog.open)dialog.close()
+ const imageViewer=document.querySelector('#magazine-image-viewer')
+ if(imageViewer?.open)imageViewer.close()
  document.querySelector('#home-page').hidden=true
  mount.hidden=false
  document.body.dataset.page=category?'category':'article'
  document.querySelector('.skip-link').href='#document-page'
- mount.innerHTML=category?(key==='media'?multimediaPage():categoryPage(key==='da'?'tan':key)):articlePage(key)
+ let view=documentViews.get(cacheKey),fresh=false
+ if(!view){
+  view=document.createElement('div');view.className='document-view'
+  view.innerHTML=category?(key==='media'?multimediaPage():categoryPage(key==='da'?'tan':key)):articlePage(key)
+  view.routeCleanup=[]
+  documentViews.set(cacheKey,view);fresh=true
+ }else{
+  documentViews.delete(cacheKey);documentViews.set(cacheKey,view)
+ }
+ // Attach and initialize in the same task so no intermediate layout is painted.
+ if(mount.firstElementChild!==view)mount.replaceChildren(view)
+ if(fresh)bindDocumentControls(view)
+ else{view.refreshTopics?.();view.applyMedia?.()}
+ while(documentViews.size>maxDocumentViews){
+  const oldest=documentViews.keys().next().value,discarded=documentViews.get(oldest)
+  discarded.routeCleanup.forEach(cleanup=>cleanup());documentViews.delete(oldest)
+ }
  document.title=title+' – Việt Ký'
  document.querySelectorAll('#nav a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
- if(preserveScroll)scrollTo(0,scroll)
- else if(documentRouteKey!==routeKey){scrollTo(0,0);mount.focus({preventScroll:true})}
+ if(preserveScroll)scrollTo({top:scroll,left:0,behavior:'instant'})
+ else if(documentRouteKey!==routeKey){scrollTo({top:0,left:0,behavior:'instant'});mount.focus({preventScroll:true})}
  documentRouteKey=routeKey
  document.dispatchEvent(new Event('pagechange'))
- bindDocumentControls(mount)
  return true
 }
 function bindDocumentControls(mount){
@@ -136,10 +158,13 @@ function bindDocumentControls(mount){
   mount.querySelectorAll('[data-topic-scroll]').forEach(b=>b.onclick=()=>strip.scrollBy({left:Number(b.dataset.topicScroll)*250,behavior:reducedMotion.matches?'instant':'smooth'}))
   mount.querySelectorAll('[data-loa-topic]').forEach(b=>b.onclick=()=>{mount.querySelectorAll('[data-loa-topic]').forEach(item=>item.setAttribute('aria-pressed',item===b));b.scrollIntoView({block:'nearest',inline:'center',behavior:reducedMotion.matches?'instant':'smooth'})})
   const layoutTopics=()=>{
+   if(mount.topicViewport===innerWidth)return
+   mount.topicViewport=innerWidth
    const badge=mount.querySelector('.category-badge'),rect=badge.getBoundingClientRect()
    const isGoc=badge.classList.contains('badge-goc'),isGiao=badge.classList.contains('badge-giao'),isTan=badge.classList.contains('badge-tan')
    const desired=rect.left+rect.width*(isGoc ? .60 : isGiao ? .342 : isTan ? .40 : .309)+(isGoc?18:isGiao?8:0)
-   strip.parentElement.style.setProperty('--topic-inset',Math.ceil(desired+16)+'px')
+   const inset=Math.ceil(desired+16)+'px'
+   if(strip.parentElement.style.getPropertyValue('--topic-inset')!==inset)strip.parentElement.style.setProperty('--topic-inset',inset)
    if(innerWidth>=1024)strip.scrollLeft=0
    else{
     const target=mount.querySelector(`[data-loa-topic="${isGoc?2:1}"]`)
@@ -147,9 +172,11 @@ function bindDocumentControls(mount){
    }
    sync()
   }
-  requestAnimationFrame(layoutTopics)
-  const topicResize=new ResizeObserver(()=>{if(!strip.isConnected){topicResize.disconnect();return}layoutTopics()})
+  mount.refreshTopics=layoutTopics
+  layoutTopics()
+  const topicResize=new ResizeObserver(()=>{if(strip.isConnected&&mount.parentElement&&!mount.parentElement.hidden)layoutTopics()})
   topicResize.observe(mount.querySelector('.category-heading'))
+  mount.routeCleanup.push(()=>topicResize.disconnect())
  }
  mount.querySelectorAll('[data-topic]').forEach(button=>button.onclick=()=>{
   mount.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b===button))
@@ -163,6 +190,7 @@ function bindDocumentControls(mount){
   mount.querySelectorAll('[data-media-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mediaFilter===mediaFilter))
  }
  mount.querySelectorAll('[data-media-filter]').forEach(button=>button.onclick=()=>{mediaFilter=button.dataset.mediaFilter;applyMedia()})
+ mount.applyMedia=applyMedia
  applyMedia()
  mount.querySelectorAll('[data-show-media]').forEach(button=>button.onclick=()=>{
   const tab=mount.querySelector(`[data-media-filter="${button.dataset.showMedia}"]`)
